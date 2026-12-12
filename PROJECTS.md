@@ -2,7 +2,7 @@
 
 [返回主页](README.zh-CN.md) · [English](PROJECTS.en.md) · [官网作品库](https://andyzhang666666.github.io/works/#catalog)
 
-这里对照官网的 22 项内容。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
+这里对照官网的 23 项内容。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
 
 ## 搜索与创作
 
@@ -44,6 +44,9 @@
 本地模拟 · 同一批用户，比较三套收费机制的 12 个月现金流与回本条件。
 
 ## 日常决策
+
+**[决策演练室](https://andyzhang666666.github.io/decision-lab/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/_decision-studio) · [设计过程](https://andyzhang666666.github.io/decision-lab/method.html)\
+模拟选择 · 两份工作年薪相差 2.4 万元。先选一份，再看主管对产品决策权的答复会不会让你改主意。
 
 **[有据](https://andyzhang666666.github.io/grounded-choice/)** · [独立仓库](https://github.com/AndyZhang666666/grounded-choice) · [使用许可](https://github.com/AndyZhang666666/grounded-choice/blob/main/LICENSE)\
 模拟资料 · 剔除几份扫地机体验，看哪些结论需要撤回。不联网比价，使用受许可限制。

@@ -36,7 +36,10 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   for (const path of [menu(en), ...entries.map(path => task(path, en))]) {
     assert(catalog.includes('](' + site + path + ')'), indexName + ' is missing a public task: ' + path);
   }
-  assert.equal((catalog.match(/^\*\*\[/gm) || []).length, 22, indexName + ' catalog size changed');
+  const projectLinks = [...catalog.matchAll(/^\*\*\[[^\]]+\]\(([^)]+)\)/gm)].map(match => match[1]);
+  assert.equal(projectLinks.length, 23, indexName + ' catalog size changed');
+  assert.equal(new Set(projectLinks).size, projectLinks.length, indexName + ' has a duplicate project URL');
+  assert(projectLinks.includes(site + '/decision-lab/'), indexName + ' is missing Decision Studio');
 }
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
@@ -53,7 +56,18 @@ try {
   for (const en of [false, true]) {
     await page.goto(site + menu(en));
     assert.equal(await page.locator('#query').inputValue(), 'shawerma chicken wrap');
-    assert.match(await page.locator('body').innerText(), en ? /not found → 1 → 2/ : /未召回 → 1 → 2/);
+    // The three visible cards must agree with the query and with the rule order.
+    const cards = page.locator('#menus [data-rule]');
+    assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.rule)),
+      ['literal', 'alias', 'wide']);
+    const ranks = cards.locator('summary .rank');
+    assert.deepEqual(await ranks.allInnerTexts(),
+      en ? ['Not found', '#1', '#2'] : ['未召回', '第 1 名', '第 2 名']);
+    assert.deepEqual(await ranks.evaluateAll(nodes => nodes.map(node => node.dataset.rank)), ['0', '1', '2']);
+    assert.match(await cards.nth(1).locator('summary small').innerText(),
+      en ? /Chicken shawarma wrap/i : /鸡肉沙威玛卷/);
+    assert.match(await cards.nth(2).locator('summary small').innerText(),
+      en ? /Falafel wrap/i : /鹰嘴豆饼卷/);
     await page.selectOption('#mode', 'wide');
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
     const { rows } = JSON.parse(await readFile(await download.path(), 'utf8'));
@@ -94,7 +108,7 @@ try {
   assert.match(await page.locator('#runScope').innerText(), /2026-06-30/);
 
   await page.goto(site + entries[4]);
-  await page.getByText('暂不全量，仍有条件待核对', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: '暂不全量，仍有条件待核对', exact: true }).waitFor();
   assert(await page.getByText(/p = 0.0492/).first().isVisible());
   assert(await page.getByLabel(/预设最低业务提升/).isVisible());
   const guardrail = page.getByLabel(/留存、退款、投诉与成本护栏/);

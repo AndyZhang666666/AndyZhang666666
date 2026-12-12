@@ -2,7 +2,7 @@
 
 [Home](README.md) · [中文](PROJECTS.md) · [Portfolio catalog](https://andyzhang666666.github.io/works/#catalog)
 
-The 22 entries below include tools, case studies and one external listing. Open a title to try or read it. Each code link identifies a standalone repository or a folder in the portfolio.
+The 23 entries below include tools, case studies and one external listing. Open a title to try or read it. Each code link identifies a standalone repository or a folder in the portfolio.
 
 ## Search and creative tools
 
@@ -44,6 +44,9 @@ Synthetic A/B test · At p = 0.0492, inspect allocation, stopping and guardrails
 Local model · Compare three payment models over 12 months for the same starting cohort.
 
 ## Everyday decisions
+
+**[Decision Studio](https://andyzhang666666.github.io/decision-lab/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/_decision-studio) · [Design notes](https://andyzhang666666.github.io/decision-lab/method.html?lang=en)\
+Fictional offers in Chinese · Choose between two jobs ¥24,000 apart in annual pay, then see if a manager’s reply changes your mind.
 
 **[Grounded Choice](https://andyzhang666666.github.io/grounded-choice/)** · [Repository](https://github.com/AndyZhang666666/grounded-choice) · [License](https://github.com/AndyZhang666666/grounded-choice/blob/main/LICENSE)\
 Fictional sources · Remove vacuum reviews and see which conclusions lose support. No live price feed. Restricted use.
