@@ -11,14 +11,32 @@ const entries = [
   '/bundle-lab/simulate/',
   '/growth-experiment-lab/#read',
 ];
+const read = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
+const menu = en => '/studio/menu/?' + (en ? 'lang=en&' : '') + 'example=compare';
+const task = (path, en) => {
+  if (!en) return path;
+  if (path === entries[0]) return path + '&lang=en';
+  if (path === entries[3]) return path + '?lang=en';
+  return path;
+};
+assert.equal(await read('README.md'), await read('README.en.md'), 'Keep the default and English copy identical');
 for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
-  const markdown = await readFile(new URL('../' + name, import.meta.url), 'utf8');
+  const en = name !== 'README.zh-CN.md';
+  const markdown = await read(name);
+  const indexName = en ? 'PROJECTS.en.md' : 'PROJECTS.md';
+  const catalog = await read(indexName);
+  assert(markdown.includes('](' + indexName + ')'), name + ' needs its project index');
   let previous = -1;
-  for (const path of entries) {
+  for (const path of [menu(en), task(entries[0], en), task(entries[3], en)]) {
     const position = markdown.indexOf('](' + site + path + ')');
     assert(position > previous, name + ' is missing an ordered task link: ' + path);
     previous = position;
   }
+  // Agent, RAG and Growth moved to the full index. All five earlier tasks remain in both languages.
+  for (const path of [menu(en), ...entries.map(path => task(path, en))]) {
+    assert(catalog.includes('](' + site + path + ')'), indexName + ' is missing a public task: ' + path);
+  }
+  assert.equal((catalog.match(/^\*\*\[/gm) || []).length, 22, indexName + ' catalog size changed');
 }
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
@@ -32,6 +50,18 @@ try {
     return route.abort();
   });
   const page = await context.newPage();
+  for (const en of [false, true]) {
+    await page.goto(site + menu(en));
+    assert.equal(await page.locator('#query').inputValue(), 'shawerma chicken wrap');
+    assert.match(await page.locator('body').innerText(), en ? /not found → 1 → 2/ : /未召回 → 1 → 2/);
+    await page.selectOption('#mode', 'wide');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
+    const { rows } = JSON.parse(await readFile(await download.path(), 'utf8'));
+    assert.equal(rows.length, 18);
+    assert.equal(rows.filter(row => row.after.includes(row.expected)).length, 18);
+    assert.equal(rows.filter(row => row.after[0] === row.expected).length, 14);
+  }
+
   await page.goto(site + entries[0]);
   await page.getByRole('button', { name: /定位到原文/ }).click();
   const quote = page.locator('mark').filter({ hasText: '他看清了那人胸牌上的' }).first();
@@ -73,6 +103,7 @@ try {
 
   await page.goto(site + entries[3]);
   const discount = page.getByRole('spinbutton', { name: '套餐折扣率数值' });
+  assert.equal(Number(await discount.inputValue()), 12, 'Start from the built-in discount');
   for (const [percent, margin] of [[6, '13.44'], [8, '-7.54']]) {
     await discount.fill(String(percent));
     await discount.press('Tab');
@@ -80,7 +111,7 @@ try {
     await result.getByText('¥' + margin, { exact: true }).waitFor();
   }
   assert.deepEqual(writes, []);
-  console.log('Passed: quote review, lost-response replay, date-scoped retrieval, rollout guardrails and discount ledger.');
+  console.log('Passed: menu rankings, quote review, lost-response replay, date-scoped retrieval, rollout guardrails and discount ledger.');
 } finally {
   await browser.close();
 }

@@ -1,64 +1,96 @@
 # Project index
 
-[Home](README.md) · [中文](PROJECTS.md)
+[Home](README.md) · [中文](PROJECTS.md) · [Portfolio catalog](https://andyzhang666666.github.io/works/#catalog)
 
-Browse by the decision each project examines. Agent Bench, RAG Lab, TasteRoom, Suibianju and Home Notes live inside the personal-site repository; they do not have separate repositories.
+The 22 entries below include tools, case studies and one external listing. Open a title to try or read it. Each code link identifies a standalone repository or a folder in the portfolio.
 
-## Agents and evaluation
+## Search and creative tools
 
-| Project | Product question and mechanism | Run mode |
-| --- | --- | --- |
-| [Agent Execution Bench](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench) · [Demo](https://andyzhang666666.github.io/agent-bench/) | Inspect original operations and final ticket state after timeouts, with approval, permissions and idempotency. | Recorded program runs; a Python / SQLite backend runs locally. |
-| [Trustworthy RAG Lab](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab) · [Demo](https://andyzhang666666.github.io/rag-lab/) | Import documents, retrieve passages, select citations and edit an answer; inspect numbers and changes in date or role scope. | Local TXT/Markdown/text-PDF parsing and retrieval; human-confirmed drafts and rule-based hints, not semantic certification. Optional backend configured separately. |
-| [Eval Lab](https://github.com/AndyZhang666666/llm-output-eval) · [Review a 2/5 judgement](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure) · [Use your own draft](https://andyzhang666666.github.io/llm-output-eval/workspace/) | Manual review, action-linked revisions, exact text comparisons, version-specific task packages and draft calibration memos. | Local personal manuscripts; 18 saved outputs across six examples replay separately. Optional model endpoint; original scores retained. |
-| [Filing Eval](https://github.com/AndyZhang666666/filing-eval) · [Demo](https://andyzhang666666.github.io/demos/filing-eval/) | Review false claims and important omissions separately against the source. | Historical replay of 28 constructed notices, with separate human review. |
+**[One dish, three spellings](https://andyzhang666666.github.io/studio/menu/?lang=en&example=compare)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/menu)\
+Local comparison · Check which of 18 labeled targets lose first place when popularity takes over.
 
-## Everyday products
+**[Move the reveal](https://andyzhang666666.github.io/studio/script/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/script)\
+Local editor · Delay a reveal, fix dialogue that gives it away and export a revision.
 
-| Project | Product question and mechanism | Run mode |
-| --- | --- | --- |
-| [Home Notes](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/renovation) · [Demo](https://andyzhang666666.github.io/renovation/) · [Iterations](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/renovation/CHANGELOG.md) | Compare net space, furniture dimensions and delivered prices. | Fictional quotes; offline HTML, local handoff snapshots and text export. |
-| [TasteRoom](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/tasteroom) · [Demo](https://andyzhang666666.github.io/tasteroom/) | Edit original posters, compare scoped authorisations on the same copy and image, and explicitly confirm reversible preferences. | Local design rules and exports; comparisons save no preferences. No model or image-generation call. |
-| [Suibianju](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/suibianju) · [Demo](https://andyzhang666666.github.io/suibianju/) | Confirm constraints, preview voluntary changes and require agreement on the same proposal. | A single-person negotiation simulation with 3–5 fictional roles. |
-| [Grounded Choice](https://github.com/AndyZhang666666/grounded-choice) · [Demo](https://andyzhang666666.github.io/grounded-choice/) | Compare choices while retaining conflicting experiences and applicability. | Original simulated sources; no live search or automatic price comparison. |
+**[What will this shoot cost?](https://andyzhang666666.github.io/studio/credits/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/credits)\
+Local simulation · Reconcile holds, charges, refunds and expired credits after a retry.
 
-## Growth and monetisation
+**[TasteRoom](https://andyzhang666666.github.io/tasteroom/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/tasteroom)\
+Local layouts · Compare compositions using the same content. Saving a preference takes consent.
 
-| Project | Product question and mechanism | Run mode |
-| --- | --- | --- |
-| [Bundle Lab](https://github.com/AndyZhang666666/bundle-lab) · [Demo](https://andyzhang666666.github.io/bundle-lab/simulate/) | Personal product/CSV baselines, a two-population ledger, matrix scenarios and frozen validation plans with later observations. | Synthetic orders or personal inputs; uncalibrated conditional contribution model, not audited data or causal returns. |
-| [Growth Experiment Lab](https://github.com/AndyZhang666666/growth-experiment-lab) · [Demo](https://andyzhang666666.github.io/growth-experiment-lab/) | Experiment planning, peeking risk, statistical evidence and rollout decisions. | Seeded simulations and synthetic records; no automatic rollout approval. |
-| [Pricing Model Sim](https://github.com/AndyZhang666666/pricing-model-sim) · [Demo](https://andyzhang666666.github.io/pricing-model-sim/) | Compare payment mechanisms, revenue traces and payback on a conserved cohort. | Conditional revenue model; price and conversion assumptions remain uncalibrated. |
+## AI evaluation and execution
 
-## Everyday decisions and modelling
+**[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)** · [Repository](https://github.com/AndyZhang666666/llm-output-eval) · [Your own draft](https://andyzhang666666.github.io/llm-output-eval/workspace/)\
+Saved reviews · Check a 2/5 without overwriting the original score. The replay covers 18 outputs on six texts.
 
-| Project | Product question and mechanism | Run mode |
-| --- | --- | --- |
-| [Commute Compare](https://github.com/AndyZhang666666/commute-compare) · [Demo](https://andyzhang666666.github.io/commute-compare/) | Compare cost, duration distributions and lateness risk, using personal records for calibration. | Browser calculations; no live maps or traffic API. |
-| [Bankroll Simulator](https://github.com/AndyZhang666666/poker-bankroll-sim) · [Demo](https://andyzhang666666.github.io/poker-bankroll-sim/) | Separate insufficient-stake stopping, ever reaching a target and finishing above it. | Seeded modelling exercise that retains residual balances. |
-| [Poker EV Calculator](https://github.com/AndyZhang666666/poker-ev-calculator) · [Demo](https://andyzhang666666.github.io/poker-ev-calculator/) | Use effective stakes consistently and inspect decisions across assumption errors. | Single-street learning model, not a GTO solver or calibrated equity model. |
-| [Squid Lab](https://github.com/AndyZhang666666/poker-squid-lab) · [Demo](https://andyzhang666666.github.io/poker-squid-lab/) | Compare one hand under three rule sets, replay settlement and practise scenario challenges. | Local rules and assumption-based simulations, not a full GTO solution or real payments. |
+**[Agent Execution Bench](https://andyzhang666666.github.io/agent-bench/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench)\
+Program replay · Check a timed-out operation against the final ticket. Optional local Python and SQLite backend.
 
-## Product writing and earlier work
+**[Trustworthy RAG Lab](https://andyzhang666666.github.io/rag-lab/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
+Local retrieval · Change a policy date and recheck sources. Personal files and the optional backend have separate scopes.
 
-- [AI Product Teardowns](https://github.com/AndyZhang666666/ai-product-teardowns): three dated analyses of Kling, Doubao and Wenku AI. Includes a reusable framework and explicitly labels implementation inferences.
-- [Creative Eval](https://github.com/AndyZhang666666/creative-eval): the first Eval iteration, preserving rubric calibration and historical outputs. The current review interface is [Eval Lab](https://github.com/AndyZhang666666/llm-output-eval). The two iterations use different samples and are not a controlled improvement comparison.
+**[Filing Eval](https://andyzhang666666.github.io/demos/filing-eval/#f05)** · [Repository](https://github.com/AndyZhang666666/filing-eval)\
+Replay · Review unsupported claims, omissions and disputed cases across 28 fictional announcements.
 
-## Experience and research
+## Growth and monetization
 
-The [portfolio](https://andyzhang666666.github.io/#work) separately describes professional work, enterprise delivery and research. These descriptions are not public client systems or additional source repositories. Repository-specific licences apply.
+**[Bundle Lab](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en)** · [Repository](https://github.com/AndyZhang666666/bundle-lab)\
+Local model · Check whether new purchases cover discounts to existing buyers. Assumptions are editable.
 
-Enterprise workflows · [Sourcing and human review](https://andyzhang666666.github.io/cases/agent-workflow/)
+**[Growth Experiment Lab](https://andyzhang666666.github.io/growth-experiment-lab/#read)** · [Repository](https://github.com/AndyZhang666666/growth-experiment-lab)\
+Synthetic A/B test · At p = 0.0492, inspect allocation, stopping and guardrails before rollout.
 
-Elsewhere on the portfolio: [Investment research workflow](https://andyzhang666666.github.io/#project-research-agent) · [Content acquisition case](https://andyzhang666666.github.io/#project-content) · [Poker player quiz (external tool listing)](https://andyzhang666666.github.io/#project-poker-quiz).
+**[Pricing Model Sim](https://andyzhang666666.github.io/pricing-model-sim/)** · [Repository](https://github.com/AndyZhang666666/pricing-model-sim)\
+Local model · Compare three payment models over 12 months for the same starting cohort.
 
-[Cross-language search](https://andyzhang666666.github.io/#evidence-search) · [Exact, approximate and unverified product matches](https://andyzhang666666.github.io/#evidence-matching)
+## Everyday decisions
 
-## Recent releases · 2026
+**[Grounded Choice](https://andyzhang666666.github.io/grounded-choice/)** · [Repository](https://github.com/AndyZhang666666/grounded-choice) · [License](https://github.com/AndyZhang666666/grounded-choice/blob/main/LICENSE)\
+Fictional sources · Remove vacuum reviews and see which conclusions lose support. No live price feed. Restricted use.
 
-- **11.15**　Renovation planner. A stale cache made the project card disappear after loading. The entry was fixed and rechecked from the portfolio. [Release](https://github.com/AndyZhang666666/AndyZhang666666.github.io/pull/13)
-- **11.13**　Eval. After checking a quote on a phone, the reader can return to the same verdict. [Release](https://github.com/AndyZhang666666/llm-output-eval/pull/6)
-- **11.13**　Bundle. Preview a cell in the discount matrix before applying its assumptions. [Release](https://github.com/AndyZhang666666/bundle-lab/pull/5)
+**[Commute Compare](https://andyzhang666666.github.io/commute-compare/)** · [Repository](https://github.com/AndyZhang666666/commute-compare)\
+Local calculation · Compare estimates with personal records. Average duration and late arrivals answer different questions.
+
+**[Home Notes · Furniture decisions](https://andyzhang666666.github.io/renovation/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/renovation) · [Changes](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/renovation/CHANGELOG.md)\
+Local simulation · Check clearances and delivery costs on fictional quotes and export a handoff.
+
+**[Suibianju](https://andyzhang666666.github.io/suibianju/)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/suibianju)\
+Single-player simulation · Test a budget change for 3–5 fictional people and check consent separately.
+
+## Field notes and research
+
+**[Enterprise AI & business tools](https://andyzhang666666.github.io/works/#project-fde)** · [Workflow](https://andyzhang666666.github.io/cases/agent-workflow/)\
+Case study · Product selection, knowledge retrieval and human review.
+
+**[Research Agent & quantitative tools](https://andyzhang666666.github.io/works/#project-research-agent)**\
+Case study · From information gathering to a research brief and signal review.
+
+**[Study-abroad content business](https://andyzhang666666.github.io/works/#project-content)**\
+Case study · Follow content topics and distribution through to qualified inquiries.
+
+## Games and probability
+
+**[Squid Lab](https://andyzhang666666.github.io/poker-squid-lab/#sandbox)** · [Repository](https://github.com/AndyZhang666666/poker-squid-lab)\
+Local simulation · Replay a hand and change the rule to compare side settlements.
+
+**[Poker Lab · Equity & Practice](https://andyzhang666666.github.io/poker-ev-calculator/)** · [Repository](https://github.com/AndyZhang666666/poker-ev-calculator)\
+Local exercise · Use a shared royal flush to distinguish a tie from equity and outright wins.
+
+**[Bankroll Simulator](https://andyzhang666666.github.io/poker-bankroll-sim/)** · [Repository](https://github.com/AndyZhang666666/poker-bankroll-sim)\
+Seeded simulation · Compare reaching a target along the way with finishing above it.
+
+**[Poker Style Quiz](https://andyzhang666666.github.io/works/#project-poker-quiz)**\
+External quiz · The catalog links out. Availability depends on the external site.
+
+## Further reading
+
+[AI product teardowns](https://github.com/AndyZhang666666/ai-product-teardowns) · Three essays on Kling, Doubao and Baidu Wenku. Public observations and hypotheses are labeled separately.
+
+[Creative Eval](https://github.com/AndyZhang666666/creative-eval) · Earlier rubric experiment. Of 40 constructed items, 32 have author labels. The later evaluator check covers 30 separately labeled items from one rater. Neither pool is the six-text replay. Comparing them cannot establish an improvement.
+
+Project licenses vary. The work examples describe decisions, not public access to customer systems.
+
+[Cross-language search](https://andyzhang666666.github.io/#evidence-search) · [Exact and near matches](https://andyzhang666666.github.io/#evidence-matching) · [7-second Eval replay](docs/editorial/replay/eval-task-7s.gif) · [Profile changes](CHANGELOG.md)
 
 ## Experience and other work
 
@@ -75,4 +107,8 @@ My work included segmented subsidy experiments at Keeta, in-car interactions at 
 
 Product captures and design notes · [Eval](docs/editorial/projects/eval.md) · [TasteRoom](docs/editorial/projects/taste.md) · [Bundle](docs/editorial/projects/bundle.md) · [RAG](docs/editorial/projects/rag.md)
 
-[Bilingual menu search](https://andyzhang666666.github.io/studio/menu/)
+## Selected releases · November 2026
+
+- **11.15**　Renovation planner. A stale cache made the project card disappear after loading. The entry was fixed and rechecked from the portfolio. [Release](https://github.com/AndyZhang666666/AndyZhang666666.github.io/pull/13)
+- **11.13**　Eval. After checking a quote on a phone, the reader can return to the same verdict. [Release](https://github.com/AndyZhang666666/llm-output-eval/pull/6)
+- **11.13**　Bundle. Preview a cell in the discount matrix before applying its assumptions. [Release](https://github.com/AndyZhang666666/bundle-lab/pull/5)
