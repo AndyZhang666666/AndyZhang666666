@@ -1,0 +1,27 @@
+{
+  "account": "AndyZhang666666",
+  "before": {
+    "bio": "AI 产品经理 · I build tools for reviewing AI outputs, testing cross-language search and checking the cost of growth.",
+    "order": [
+      "llm-output-eval",
+      "AndyZhang666666.github.io",
+      "bundle-lab",
+      "grounded-choice",
+      "growth-experiment-lab",
+      "filing-eval"
+    ],
+    "portfolioDescription": "Compare bilingual search rules, replay an agent timeout and check which policy applies."
+  },
+  "proposed": {
+    "bio": "张千羽 · AI 产品经理 · Agent 工作流、模型评测与商业化。I build tools for writers and product teams.",
+    "order": [
+      "llm-output-eval",
+      "AndyZhang666666.github.io",
+      "bundle-lab",
+      "growth-experiment-lab",
+      "grounded-choice",
+      "filing-eval"
+    ],
+    "portfolioDescription": "Agent and RAG labs. Replay a timeout, inspect Python and SQLite, then check a policy by date."
+  }
+}

@@ -1,5 +1,12 @@
 # 个人主页更新记录
 
+## 2026-12-20 · 本地候选
+
+- 把工单恢复、评分复核和套餐毛利放到中英文首页。手机上先看到体验链接，再看到折页。
+- 保留完整的 23 项作品和原发布记录。英文目录标出中文界面，并保留示例、案例编号和定位参数。
+- [账号展示草案](docs/profile-display.json)仅记录简介、仓库顺序和官网仓库说明的计划差异。修改此文件不会更改账号设置。
+- Run `node scripts/check-public-tasks.mjs --static` to check both languages. With Playwright and Chrome, run `BROWSER_CHANNEL=chrome node scripts/check-public-tasks.mjs` to check the public tasks without submitting data.
+
 ## 2026-11-25
 
 Reorganized the bilingual profile around five public tasks. The project index carries the longer case notes and their original release links.
