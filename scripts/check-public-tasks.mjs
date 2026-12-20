@@ -25,6 +25,14 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   const markdown = await read(name);
   const indexName = en ? 'PROJECTS.en.md' : 'PROJECTS.md';
   const catalog = await read(indexName);
+  for (const [,link] of catalog.matchAll(/\]\((https:\/\/andyzhang666666\.github\.io\/[^)]+)\)/g)) {
+    const url = new URL(link);
+    if (['/agent-bench/','/rag-lab/','/llm-output-eval/workspace/','/cases/agent-workflow/'].includes(url.pathname)
+        || (url.pathname === '/' && ['#work','#evidence-search','#jd'].includes(url.hash))) {
+      assert.equal(url.searchParams.get('lang'), en ? 'en' : null, indexName + ' language handoff: ' + link);
+    }
+  }
+  assert(catalog.includes('06 / 30') && catalog.includes('07 / 01'), indexName + ' should use the two visible policy dates');
   assert(markdown.includes('](' + indexName + ')'), name + ' needs its project index');
   const [nav,body] = markdown.split('<p>\n<picture>');
   assert(body && nav.split('\n').filter(Boolean).length === 1, name + ' needs one task line above the cover');

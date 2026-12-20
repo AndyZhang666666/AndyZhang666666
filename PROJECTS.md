@@ -15,7 +15,7 @@
 历史回放 · 复核开场的 2/5，保留模型原分与人工意见。6 篇文本共 18 次保存输出。
 
 **[可信 RAG 实验台](https://andyzhang666666.github.io/rag-lab/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
-虚构制度 · 把日期调回 2026 年 6 月，查证显示器的借期为什么从 14 天变成 30 天。
+虚构制度 · 依次点「06 / 30」和「07 / 01」，核对哪份条款让显示器借期从 30 天变为 14 天。
 
 **[Filing Eval](https://andyzhang666666.github.io/demos/filing-eval/#f05)** · [独立仓库](https://github.com/AndyZhang666666/filing-eval)\
 历史回放 · 在 28 条模拟公告上，分别标记错误断言、重大遗漏和争议。

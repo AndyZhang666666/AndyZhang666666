@@ -11,11 +11,11 @@
 **[Agent Bench](https://andyzhang666666.github.io/agent-bench/?lang=en)** · [Python & SQLite](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench/backend) · [Recovery tests](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/tests/test_recovery_grading.py) · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench)\
 Scripted replay · Both tickets have one new note. Which run verified the original request before claiming success?
 
-**[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)** · [Review logic](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts) · [Repository](https://github.com/AndyZhang666666/llm-output-eval) · [Your own draft](https://andyzhang666666.github.io/llm-output-eval/workspace/)\
+**[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)** · [Review logic](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts) · [Repository](https://github.com/AndyZhang666666/llm-output-eval) · [Your own draft (partly in Chinese)](https://andyzhang666666.github.io/llm-output-eval/workspace/?lang=en)\
 Saved reviews of Chinese texts · Check a 2/5 without overwriting the original score. The replay covers 18 outputs on six texts.
 
 **[Trustworthy RAG Lab](https://andyzhang666666.github.io/rag-lab/?lang=en)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
-Chinese policy samples · Move the date back to June 2026. Recheck the citation as the limit changes from 14 days to 30.
+Chinese policy samples · Select “06 / 30”, then “07 / 01”. Which citation changes the loan limit from 30 days to 14?
 
 **[Filing Eval](https://andyzhang666666.github.io/demos/filing-eval/?lang=en#f05)** · [Repository](https://github.com/AndyZhang666666/filing-eval)\
 Replay · Review unsupported claims, omissions and disputed cases across 28 fictional announcements.
@@ -64,7 +64,7 @@ Single-player simulation · Test a budget change for 3–5 fictional people and 
 
 ## Field notes and research
 
-**[Enterprise AI & business tools](https://andyzhang666666.github.io/works/?lang=en#project-fde)** · [Workflow](https://andyzhang666666.github.io/cases/agent-workflow/)\
+**[Enterprise AI & business tools](https://andyzhang666666.github.io/works/?lang=en#project-fde)** · [Workflow](https://andyzhang666666.github.io/cases/agent-workflow/?lang=en)\
 Case study · Product selection, knowledge retrieval and human review.
 
 **[Research Agent & quantitative tools](https://andyzhang666666.github.io/works/?lang=en#project-research-agent)**\
@@ -108,7 +108,7 @@ My work included segmented subsidy experiments at Keeta, in-car interactions at 
 
 </details>
 
-[Work history](https://andyzhang666666.github.io/#work) · [Cross-language search at Keeta](https://andyzhang666666.github.io/#evidence-search) · [Enterprise delivery](https://andyzhang666666.github.io/cases/agent-workflow/) · [Agent execution bench](https://andyzhang666666.github.io/agent-bench/)
+[Work history](https://andyzhang666666.github.io/?lang=en#work) · [Cross-language search at Keeta](https://andyzhang666666.github.io/?lang=en#evidence-search) · [Enterprise delivery](https://andyzhang666666.github.io/cases/agent-workflow/?lang=en) · [Agent execution bench](https://andyzhang666666.github.io/agent-bench/?lang=en)
 
 Product captures and design notes · [Eval](docs/editorial/projects/eval.md) · [TasteRoom](docs/editorial/projects/taste.md) · [Bundle](docs/editorial/projects/bundle.md) · [RAG](docs/editorial/projects/rag.md)
 
