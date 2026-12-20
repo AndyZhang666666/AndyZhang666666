@@ -1,3 +1,5 @@
+[中文](README.zh-CN.md) · [Agent replay](https://andyzhang666666.github.io/agent-bench/?lang=en) · [Eval](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en) · [Pricing](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en) · [CVs (ZH)](https://andyzhang666666.github.io/?lang=en#resumes)
+
 <p>
 <picture>
   <source media="(max-width: 720px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/cover-art/pocket-dark.svg">
@@ -11,22 +13,20 @@
 </picture>
 </p>
 
-I’m **Qianyu (Andy) Zhang**, an AI product manager. I’ve worked on food delivery search in the Middle East and tools for writers.
+I’m **Qianyu (Andy) Zhang**, an AI product manager. I built tools for writers and worked on growth at Keeta. [andy_zzz@yeah.net](mailto:andy_zzz@yeah.net)
 
-[中文](README.zh-CN.md) · [Portfolio](https://andyzhang666666.github.io/) · [All projects](PROJECTS.en.md)
+### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · The ticket update timed out. Retry?
 
-### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Why does falafel outrank chicken?
+[Compare two runs](https://andyzhang666666.github.io/agent-bench/?lang=en). Both added one note. Only one checked the original operation ID. [Grading code](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/backend/grading.py)
 
-[Compare three rules](https://andyzhang666666.github.io/studio/menu/?lang=en&example=compare). The chicken wrap goes from missing to first to second. [Ranking code](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/menu/search.mjs).
+### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · Is 2/5 fair for an opening scene?
 
-### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Is 2/5 fair for an opening scene?
+[Check the quote](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en), then select “Opening or excerpt”. The model score stays intact. [Order test · 4 of 10 pairs turned into ties](https://github.com/AndyZhang666666/llm-output-eval/blob/main/validation/judge-validation.md#L126-L153)
 
-[Check the quote](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en) behind the structure score for a Chinese story. [Human review vs. model score](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts).
+### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · Does a bigger discount pay off?
 
-### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Does the extra discount pay off?
+[Try 6% and 8%](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en). At 12% incremental adoption, gross profit lift per 100 covered orders drops from +¥13.44 to −¥7.54. [Assumptions](https://github.com/AndyZhang666666/bundle-lab/blob/main/README.en.md)
 
-[Change the 12% discount to 6%, then 8%](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en). Per 100 covered orders, gross profit lift drops from +¥13.44 to −¥7.54. [Assumptions](https://github.com/AndyZhang666666/bundle-lab/blob/main/README.en.md).
+> No API key needed. The ticket is scripted, the model review is recorded and the orders are simulated.
 
-> No API key needed. The menu and orders are fictional. The model review is a replay.
-
-[Work history](https://andyzhang666666.github.io/#work) · [Résumés in Chinese](https://andyzhang666666.github.io/#resumes) · [Contact](https://andyzhang666666.github.io/#contact)
+[Portfolio](https://andyzhang666666.github.io/?lang=en) · [All projects](PROJECTS.en.md) · [Work history](https://andyzhang666666.github.io/?lang=en#work) · [RAG](https://andyzhang666666.github.io/rag-lab/?lang=en) · [Writing tools](https://andyzhang666666.github.io/studio/script/?lang=en) · [Menu search](https://andyzhang666666.github.io/studio/menu/?lang=en&example=compare) · [Growth (ZH)](https://andyzhang666666.github.io/growth-experiment-lab/#read)

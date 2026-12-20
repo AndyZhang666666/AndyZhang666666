@@ -4,33 +4,35 @@
 
 这里对照官网的 23 项内容。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
 
+[查超时工单](https://andyzhang666666.github.io/agent-bench/) · [复核评分](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure) · [改一场戏](https://andyzhang666666.github.io/studio/script/) · [算套餐毛利](https://andyzhang666666.github.io/bundle-lab/simulate/) · [按任务找作品](https://andyzhang666666.github.io/#jd)
+
+## AI 评测与执行
+
+**[Agent 执行评测台](https://andyzhang666666.github.io/agent-bench/)** · [Python 与 SQLite](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench/backend) · [恢复测试](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/tests/test_recovery_grading.py) · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench)\
+程序回放 · 两张工单都多了一条跟进。哪次执行查过原操作，能确定这条跟进确实写入了？
+
+**[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure)** · [人工复核逻辑](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts) · [独立仓库](https://github.com/AndyZhang666666/llm-output-eval) · [用自己的文稿](https://andyzhang666666.github.io/llm-output-eval/workspace/)\
+历史回放 · 复核开场的 2/5，保留模型原分与人工意见。6 篇文本共 18 次保存输出。
+
+**[可信 RAG 实验台](https://andyzhang666666.github.io/rag-lab/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
+虚构制度 · 依次点「06 / 30」和「07 / 01」，核对哪份条款让显示器借期从 30 天变为 14 天。
+
+**[Filing Eval](https://andyzhang666666.github.io/demos/filing-eval/#f05)** · [独立仓库](https://github.com/AndyZhang666666/filing-eval)\
+历史回放 · 在 28 条模拟公告上，分别标记错误断言、重大遗漏和争议。
+
 ## 搜索与创作
 
 **[一道菜，三种拼法](https://andyzhang666666.github.io/studio/menu/?example=compare)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/menu)\
-本地对照 · 切换拼写别名和热销排序，检查 18 条查询的首位结果。
+模拟菜单 · 加上拼写别名后，鸡肉卷排在首位。放宽匹配并按销量排序，第一名变成了鹰嘴豆饼卷。[对照排序规则](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/menu/search.mjs)
 
 **[改一场戏](https://andyzhang666666.github.io/studio/script/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/script)\
-本地编辑 · 推迟揭晓，找出提前泄密的台词，带走修订稿。
+虚构剧本 · 把揭晓从第 3 场推到第 5 场，两句标记过的台词提前泄密。保留哪句由作者决定。[为什么把改写权留给编剧](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/README.md#writer-control)
 
 **[开拍前，这批生成要花多少？](https://andyzhang666666.github.io/studio/credits/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/credits)\
 本地模拟 · 查一次重试的预留、实扣、退回和到期积分。
 
 **[偏爱实验室](https://andyzhang666666.github.io/tasteroom/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/tasteroom)\
 本地试排 · 同文同图换构图。试用和授权记住偏好分别操作。
-
-## AI 评测与执行
-
-**[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure)** · [独立仓库](https://github.com/AndyZhang666666/llm-output-eval) · [用自己的文稿](https://andyzhang666666.github.io/llm-output-eval/workspace/)\
-历史回放 · 复核开场的 2/5，保留模型原分与人工意见。6 篇文本共 18 次保存输出。
-
-**[Agent 执行评测台](https://andyzhang666666.github.io/agent-bench/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/agent-bench)\
-程序记录回放 · 超时后查原操作、回执与最终工单。可另启 Python / SQLite 后端。
-
-**[可信 RAG 实验台](https://andyzhang666666.github.io/rag-lab/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
-本地检索 · 切换政策日期，重新核对有效引用。个人资料和可选后端有独立边界。
-
-**[Filing Eval](https://andyzhang666666.github.io/demos/filing-eval/#f05)** · [独立仓库](https://github.com/AndyZhang666666/filing-eval)\
-历史回放 · 在 28 条模拟公告上，分别标记错误断言、重大遗漏和争议。
 
 ## 增长与商业化
 

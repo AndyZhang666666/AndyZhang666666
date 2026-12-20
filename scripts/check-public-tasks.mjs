@@ -1,6 +1,6 @@
 // Run with Playwright and its Chromium browser installed. Set BROWSER_CHANNEL=chrome to use Chrome.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 
 const site = 'https://andyzhang666666.github.io';
@@ -16,7 +16,7 @@ const menu = en => '/studio/menu/?' + (en ? 'lang=en&' : '') + 'example=compare'
 const task = (path, en) => {
   if (!en) return path;
   if (path === entries[0]) return path + '&lang=en';
-  if (path === entries[3]) return path + '?lang=en';
+  if ([entries[1],entries[2],entries[3]].includes(path)) return path + '?lang=en';
   return path;
 };
 assert.equal(await read('README.md'), await read('README.en.md'), 'Keep the default and English copy identical');
@@ -25,14 +25,30 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   const markdown = await read(name);
   const indexName = en ? 'PROJECTS.en.md' : 'PROJECTS.md';
   const catalog = await read(indexName);
-  assert(markdown.includes('](' + indexName + ')'), name + ' needs its project index');
-  let previous = -1;
-  for (const path of [menu(en), task(entries[0], en), task(entries[3], en)]) {
-    const position = markdown.indexOf('](' + site + path + ')');
-    assert(position > previous, name + ' is missing an ordered task link: ' + path);
-    previous = position;
+  for (const [,link] of catalog.matchAll(/\]\((https:\/\/andyzhang666666\.github\.io\/[^)]+)\)/g)) {
+    const url = new URL(link);
+    if (['/agent-bench/','/rag-lab/','/llm-output-eval/workspace/','/cases/agent-workflow/'].includes(url.pathname)
+        || (url.pathname === '/' && ['#work','#evidence-search','#jd'].includes(url.hash))) {
+      assert.equal(url.searchParams.get('lang'), en ? 'en' : null, indexName + ' language handoff: ' + link);
+    }
   }
-  // Agent, RAG and Growth moved to the full index. All five earlier tasks remain in both languages.
+  assert(catalog.includes('06 / 30') && catalog.includes('07 / 01'), indexName + ' should use the two visible policy dates');
+  assert(markdown.includes('](' + indexName + ')'), name + ' needs its project index');
+  const [nav,body] = markdown.split('<p>\n<picture>');
+  assert(body && nav.split('\n').filter(Boolean).length === 1, name + ' needs one task line above the cover');
+  assert(nav.includes('#resumes)'), name + ' needs the CV link');
+  assert(markdown.includes('mailto:andy_zzz@yeah.net'), name + ' needs the public contact');
+  const actions=[entries[1],entries[0],entries[3]].map(path=>task(path,en));
+  for (const part of [nav,body]) {
+    let previous = -1;
+    for(const path of actions) {
+      const position=part.indexOf('](' + site + path + ')');
+      assert(position > previous, name + ' is missing an ordered task link: ' + path);
+      previous = position;
+    }
+  }
+  assert.equal((body.match(/^### /gm)||[]).length,3);
+  // All earlier tasks remain available through both project indexes.
   for (const path of [menu(en), ...entries.map(path => task(path, en))]) {
     assert(catalog.includes('](' + site + path + ')'), indexName + ' is missing a public task: ' + path);
   }
@@ -40,8 +56,19 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   assert.equal(projectLinks.length, 23, indexName + ' catalog size changed');
   assert.equal(new Set(projectLinks).size, projectLinks.length, indexName + ' has a duplicate project URL');
   assert(projectLinks.includes(site + '/decision-lab/'), indexName + ' is missing Decision Studio');
+  for(const item of ['studio/script/','studio/credits/','demos/filing-eval/','tasteroom/','renovation/','suibianju/','poker-squid-lab/']) {
+    const entry = projectLinks.find(href => href.startsWith(site+'/'+item));
+    assert(entry, indexName + ' is missing ' + item);
+    assert.equal(new URL(entry).searchParams.get('lang'), en ? 'en' : null, entry);
+  }
+  for(const anchor of ['#f05','#sandbox','#project-fde','#project-research-agent','#project-content','#project-poker-quiz']){
+    assert(projectLinks.some(href => new URL(href).hash === anchor), indexName + ' lost ' + anchor);
+  }
 }
 
+console.log('Passed: bilingual entry order, email, CVs and two 23-project catalogs.');
+if (process.argv.includes('--static')) process.exit(0);
+const { chromium }=createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
