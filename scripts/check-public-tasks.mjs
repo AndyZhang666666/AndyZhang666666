@@ -1,6 +1,6 @@
 // Run with Playwright and its Chromium browser installed. Set BROWSER_CHANNEL=chrome to use Chrome.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 
 const site = 'https://andyzhang666666.github.io';
@@ -26,13 +26,21 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   const indexName = en ? 'PROJECTS.en.md' : 'PROJECTS.md';
   const catalog = await read(indexName);
   assert(markdown.includes('](' + indexName + ')'), name + ' needs its project index');
-  let previous = -1;
-  for (const path of [menu(en), task(entries[0], en), task(entries[3], en)]) {
-    const position = markdown.indexOf('](' + site + path + ')');
-    assert(position > previous, name + ' is missing an ordered task link: ' + path);
-    previous = position;
+  const [nav,body] = markdown.split('<p>\n<picture>');
+  assert(body && nav.split('\n').filter(Boolean).length === 1, name + ' needs one task line above the cover');
+  assert(nav.includes('#resumes)'), name + ' needs the CV link');
+  assert(markdown.includes('mailto:andy_zzz@yeah.net'), name + ' needs the public contact');
+  const actions=[entries[1]+(en?'?lang=en':''), task(entries[0],en), task(entries[3],en)];
+  for (const part of [nav,body]) {
+    let previous = -1;
+    for(const path of actions) {
+      const position=part.indexOf('](' + site + path + ')');
+      assert(position > previous, name + ' is missing an ordered task link: ' + path);
+      previous = position;
+    }
   }
-  // Agent, RAG and Growth moved to the full index. All five earlier tasks remain in both languages.
+  assert.equal((body.match(/^### /gm)||[]).length,3);
+  // All earlier tasks remain available through both project indexes.
   for (const path of [menu(en), ...entries.map(path => task(path, en))]) {
     assert(catalog.includes('](' + site + path + ')'), indexName + ' is missing a public task: ' + path);
   }
@@ -42,6 +50,9 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   assert(projectLinks.includes(site + '/decision-lab/'), indexName + ' is missing Decision Studio');
 }
 
+console.log('Passed: bilingual entry order, email, CVs and two 23-project catalogs.');
+if (process.argv.includes('--static')) process.exit(0);
+const { chromium }=createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
