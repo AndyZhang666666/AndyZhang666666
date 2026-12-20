@@ -16,7 +16,7 @@ const menu = en => '/studio/menu/?' + (en ? 'lang=en&' : '') + 'example=compare'
 const task = (path, en) => {
   if (!en) return path;
   if (path === entries[0]) return path + '&lang=en';
-  if (path === entries[3]) return path + '?lang=en';
+  if ([entries[1],entries[2],entries[3]].includes(path)) return path + '?lang=en';
   return path;
 };
 assert.equal(await read('README.md'), await read('README.en.md'), 'Keep the default and English copy identical');
@@ -30,7 +30,7 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   assert(body && nav.split('\n').filter(Boolean).length === 1, name + ' needs one task line above the cover');
   assert(nav.includes('#resumes)'), name + ' needs the CV link');
   assert(markdown.includes('mailto:andy_zzz@yeah.net'), name + ' needs the public contact');
-  const actions=[entries[1]+(en?'?lang=en':''), task(entries[0],en), task(entries[3],en)];
+  const actions=[entries[1],entries[0],entries[3]].map(path=>task(path,en));
   for (const part of [nav,body]) {
     let previous = -1;
     for(const path of actions) {
@@ -48,6 +48,14 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   assert.equal(projectLinks.length, 23, indexName + ' catalog size changed');
   assert.equal(new Set(projectLinks).size, projectLinks.length, indexName + ' has a duplicate project URL');
   assert(projectLinks.includes(site + '/decision-lab/'), indexName + ' is missing Decision Studio');
+  for(const item of ['studio/script/','studio/credits/','demos/filing-eval/','tasteroom/','renovation/','suibianju/','poker-squid-lab/']) {
+    const entry = projectLinks.find(href => href.startsWith(site+'/'+item));
+    assert(entry, indexName + ' is missing ' + item);
+    assert.equal(new URL(entry).searchParams.get('lang'), en ? 'en' : null, entry);
+  }
+  for(const anchor of ['#f05','#sandbox','#project-fde','#project-research-agent','#project-content','#project-poker-quiz']){
+    assert(projectLinks.some(href => new URL(href).hash === anchor), indexName + ' lost ' + anchor);
+  }
 }
 
 console.log('Passed: bilingual entry order, email, CVs and two 23-project catalogs.');
