@@ -2,7 +2,7 @@
 
 [返回主页](README.zh-CN.md) · [English](PROJECTS.en.md) · [官网作品库](https://andyzhang666666.github.io/works/#catalog)
 
-这里收录了 24 项作品与案例。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
+这里收录了 25 项作品与案例。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
 
 [查超时工单](https://andyzhang666666.github.io/agent-bench/) · [复核评分](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure) · [改一场戏](https://andyzhang666666.github.io/studio/script/) · [算套餐毛利](https://andyzhang666666.github.io/bundle-lab/simulate/) · [按任务找作品](https://andyzhang666666.github.io/#jd)
 
@@ -41,6 +41,9 @@
 
 **[Bundle Lab](https://andyzhang666666.github.io/bundle-lab/simulate/)** · [独立仓库](https://github.com/AndyZhang666666/bundle-lab)\
 本地模拟 · 新增购买的贡献能否覆盖老客让利？用合成订单或自有输入做条件推演。
+
+**[首投之前](https://andyzhang666666.github.io/first-flight/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/first-flight)\
+独立模拟 · 写着人人八折，老客却要付 ¥59。改掉错误承诺，找回被挡住的条件。看过对照组，再决定要不要加预算。
 
 **[Growth Experiment Lab](https://andyzhang666666.github.io/growth-experiment-lab/#read)** · [独立仓库](https://github.com/AndyZhang666666/growth-experiment-lab)\
 合成实验 · p = 0.0492，检查分流、停止规则和业务护栏再决定是否全量。
