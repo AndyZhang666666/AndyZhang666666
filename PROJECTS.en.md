@@ -2,7 +2,7 @@
 
 [Home](README.md) · [中文](PROJECTS.md) · [Portfolio catalog](https://andyzhang666666.github.io/works/?lang=en#catalog)
 
-23 projects and cases. Open a title to try it or read the case. Chinese-only interfaces are marked below.
+24 projects and cases. Open a title to try it or read the case. Chinese-only interfaces are marked below.
 
 [Ticket recovery](https://andyzhang666666.github.io/agent-bench/?lang=en) · [Review a score](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en) · [Edit a scene](https://andyzhang666666.github.io/studio/script/?lang=en) · [Check margin](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en) · [Find work by task](https://andyzhang666666.github.io/?lang=en#jd)
 
@@ -24,6 +24,9 @@ Replay · Review unsupported claims, omissions and disputed cases across 28 fict
 
 **[One dish, three spellings](https://andyzhang666666.github.io/studio/menu/?lang=en&example=compare)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/menu)\
 Fictional menu · Aliases put the chicken wrap first. Widen the match and rank by sales, and falafel wins. [Compare the rules](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/menu/search.mjs)
+
+**[The Next Six](https://andyzhang666666.github.io/next-screen/?lang=en)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/next-screen)\
+Simulated feed · You watched a camping video for a friend. Ignore that one view and see why one camping post stays. Try the same correction with a frequent camper.
 
 **[Move the reveal](https://andyzhang666666.github.io/studio/script/?lang=en)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/script)\
 Fictional script · Move the reveal from scene 3 to 5. Two marked lines now give it away. The writer chooses what to change. [Why I kept the author in control](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/README.en.md#writer-control)
