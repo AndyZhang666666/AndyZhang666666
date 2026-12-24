@@ -2,7 +2,7 @@
 
 [Home](README.md) · [中文](PROJECTS.md) · [Portfolio catalog](https://andyzhang666666.github.io/works/?lang=en#catalog)
 
-24 projects and cases. Open a title to try it or read the case. Chinese-only interfaces are marked below.
+25 projects and cases. Open a title to try it or read the case. Chinese-only interfaces are marked below.
 
 [Ticket recovery](https://andyzhang666666.github.io/agent-bench/?lang=en) · [Review a score](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en) · [Edit a scene](https://andyzhang666666.github.io/studio/script/?lang=en) · [Check margin](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en) · [Find work by task](https://andyzhang666666.github.io/?lang=en#jd)
 
@@ -41,6 +41,9 @@ Local layouts · Compare compositions using the same content. Saving a preferenc
 
 **[Bundle Lab](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en)** · [Repository](https://github.com/AndyZhang666666/bundle-lab)\
 Local model · Check whether new purchases cover discounts to existing buyers. Assumptions are editable.
+
+**[Before You Boost](https://andyzhang666666.github.io/first-flight/?lang=en)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/first-flight)\
+Simulated ad · Returning customers still pay ¥59. Fix the offer and uncover the hidden terms, then check the control group before raising the budget.
 
 **[Growth Experiment Lab](https://andyzhang666666.github.io/growth-experiment-lab/#read)** · Chinese UI · [Repository](https://github.com/AndyZhang666666/growth-experiment-lab)\
 Synthetic A/B test · At p = 0.0492, inspect allocation, stopping and guardrails before rollout.
