@@ -2,7 +2,7 @@
 
 [返回主页](README.zh-CN.md) · [English](PROJECTS.en.md) · [官网作品库](https://andyzhang666666.github.io/works/#catalog)
 
-这里对照官网的 23 项内容。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
+这里收录了 24 项作品与案例。点名称直接体验或阅读，旁边标明代码在独立仓库还是官网子目录。案例和外站条目单独标出。
 
 [查超时工单](https://andyzhang666666.github.io/agent-bench/) · [复核评分](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure) · [改一场戏](https://andyzhang666666.github.io/studio/script/) · [算套餐毛利](https://andyzhang666666.github.io/bundle-lab/simulate/) · [按任务找作品](https://andyzhang666666.github.io/#jd)
 
@@ -24,6 +24,9 @@
 
 **[一道菜，三种拼法](https://andyzhang666666.github.io/studio/menu/?example=compare)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/menu)\
 模拟菜单 · 加上拼写别名后，鸡肉卷排在首位。放宽匹配并按销量排序，第一名变成了鹰嘴豆饼卷。[对照排序规则](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/menu/search.mjs)
+
+**[下一屏](https://andyzhang666666.github.io/next-screen/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/next-screen)\
+模拟推荐 · 替朋友看完露营攻略，忽略这一次观看，为什么还留下一条露营？换成平时常看的人，再试一次。
 
 **[改一场戏](https://andyzhang666666.github.io/studio/script/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/studio/script)\
 虚构剧本 · 把揭晓从第 3 场推到第 5 场，两句标记过的台词提前泄密。保留哪句由作者决定。[为什么把改写权留给编剧](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/studio/README.md#writer-control)
