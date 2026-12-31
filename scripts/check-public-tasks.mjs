@@ -20,6 +20,7 @@ const task = (path, en) => {
   return path;
 };
 assert.equal(await read('README.md'), await read('README.en.md'), 'Keep the default and English copy identical');
+let catalogRoutes;
 for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   const en = name !== 'README.zh-CN.md';
   const markdown = await read(name);
@@ -53,10 +54,22 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
     assert(catalog.includes('](' + site + path + ')'), indexName + ' is missing a public task: ' + path);
   }
   const projectLinks = [...catalog.matchAll(/^\*\*\[[^\]]+\]\(([^)]+)\)/gm)].map(match => match[1]);
-  assert.equal(projectLinks.length, 23, indexName + ' catalog size changed');
+  const statedCount = catalog.match(en ? /(\d+) projects and cases/i : /(\d+)\s*项作品与案例/);
+  assert(statedCount, indexName + ' should name its catalog size');
+  assert.equal(projectLinks.length, Number(statedCount[1]), indexName + ' count differs from copy');
+  const routes=projectLinks.map(href => {
+    const url=new URL(href);
+    assert.equal(url.origin,site);
+    url.searchParams.delete('lang');
+    url.searchParams.sort();
+    return url.pathname + url.search + url.hash;
+  }).sort();
+  assert.equal(new Set(routes).size, routes.length, indexName + ' repeats a route');
+  if(catalogRoutes)assert.deepEqual(routes,catalogRoutes,'Catalog routes differ between languages');
+  else catalogRoutes=routes;
   assert.equal(new Set(projectLinks).size, projectLinks.length, indexName + ' has a duplicate project URL');
   assert(projectLinks.includes(site + '/decision-lab/'), indexName + ' is missing Decision Studio');
-  for(const item of ['studio/script/','studio/credits/','demos/filing-eval/','tasteroom/','renovation/','suibianju/','poker-squid-lab/']) {
+  for(const item of ['first-flight/','next-screen/','studio/script/','studio/credits/','demos/filing-eval/','tasteroom/','renovation/','suibianju/','poker-squid-lab/']) {
     const entry = projectLinks.find(href => href.startsWith(site+'/'+item));
     assert(entry, indexName + ' is missing ' + item);
     assert.equal(new URL(entry).searchParams.get('lang'), en ? 'en' : null, entry);
@@ -66,7 +79,7 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   }
 }
 
-console.log('Passed: bilingual entry order, email, CVs and two 23-project catalogs.');
+console.log(`Passed: bilingual entry order, email, CVs and two ${catalogRoutes.length}-project catalogs.`);
 if (process.argv.includes('--static')) process.exit(0);
 const { chromium }=createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
@@ -142,14 +155,21 @@ try {
   await guardrail.selectOption('fail');
   assert.equal(await guardrail.inputValue(), 'fail');
 
-  await page.goto(site + entries[3]);
-  const discount = page.getByRole('spinbutton', { name: '套餐折扣率数值' });
-  assert.equal(Number(await discount.inputValue()), 12, 'Start from the built-in discount');
-  for (const [percent, margin] of [[6, '13.44'], [8, '-7.54']]) {
-    await discount.fill(String(percent));
-    await discount.press('Tab');
-    const result = page.getByText('当前草稿 · 增量毛利', { exact: true }).locator('..');
-    await result.getByText('¥' + margin, { exact: true }).waitFor();
+  for(const en of [false,true]){
+    await page.goto(site + task(entries[3],en));
+    const receipt = page.locator('.trial-receipt');
+    assert.equal(await receipt.locator('#receipt-adoption').inputValue(), '12');
+    assert.equal(await receipt.locator('#receipt-discount').inputValue(), '12');
+    for(const [percent, margin] of [[6, '+¥13.44'],[8, '−¥7.54']]){
+      await receipt.getByRole('button',{name:(en?'Discount ':'折扣 ')+percent+'%',exact:true}).click();
+      await receipt.locator('[data-receipt-net]').filter({hasText:margin}).waitFor();
+      assert.equal(await receipt.locator('[data-receipt-net]').innerText(),margin);
+      assert.equal(await receipt.locator('#receipt-adoption').inputValue(),'12');
+    }
+    await page.goto(site + entries[3] + '?v=1&sample=cola-rice&adoption=0.25&discount=0.12' + (en?'&lang=en':''));
+    await receipt.locator('[data-receipt-net]').filter({hasText:'+¥0.44'}).waitFor();
+    await receipt.locator('.receipt-stress button').click();
+    assert.equal(await receipt.locator('[data-after-cent]').innerText(),'−¥0.56');
   }
   assert.deepEqual(writes, []);
   console.log('Passed: menu rankings, quote review, lost-response replay, date-scoped retrieval, rollout guardrails and discount ledger.');
