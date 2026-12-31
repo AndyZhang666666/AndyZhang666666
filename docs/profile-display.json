@@ -1,5 +1,7 @@
 {
   "account": "AndyZhang666666",
+  "mode": "review-only",
+  "observed": "2026-12-31",
   "before": {
     "bio": "AI 产品经理 · I build tools for reviewing AI outputs, testing cross-language search and checking the cost of growth.",
     "order": [
@@ -13,7 +15,7 @@
     "portfolioDescription": "Compare bilingual search rules, replay an agent timeout and check which policy applies."
   },
   "proposed": {
-    "bio": "张千羽 · AI 产品经理 · Agent 工作流、模型评测与商业化。I build tools for writers and product teams.",
+    "bio": "张千羽 · AI 产品经理，做编剧工具、Agent 评测和海外增长。AI PM building tools for writers and testing where agents fail.",
     "order": [
       "llm-output-eval",
       "AndyZhang666666.github.io",
@@ -22,6 +24,168 @@
       "grounded-choice",
       "filing-eval"
     ],
-    "portfolioDescription": "Agent and RAG labs. Replay a timeout, inspect Python and SQLite, then check a policy by date."
+    "portfolioDescription": "Agent and RAG labs. Replay a lost receipt, inspect the tests and check a policy by date."
+  },
+  "repositories": {
+    "llm-output-eval": {
+      "before": {
+        "description": "Trace a model score to a sentence and record a separate human judgment.",
+        "homepage": "https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en",
+        "topics": [
+          "human-in-the-loop",
+          "llm-evaluation",
+          "typescript"
+        ]
+      },
+      "proposed": {
+        "description": "One diary, three coherence scores. Compare saved reviews and record a separate human judgment.",
+        "homepage": "https://andyzhang666666.github.io/llm-output-eval/runs/?lang=en",
+        "topics": [
+          "human-in-the-loop",
+          "llm-evaluation",
+          "typescript",
+          "prompt-engineering",
+          "evaluation"
+        ]
+      }
+    },
+    "AndyZhang666666.github.io": {
+      "before": {
+        "description": "Compare bilingual search rules, replay an agent timeout and check which policy applies.",
+        "homepage": "https://andyzhang666666.github.io/",
+        "topics": [
+          "github-pages",
+          "information-retrieval",
+          "product-design"
+        ]
+      },
+      "proposed": {
+        "description": "Agent and RAG labs. Replay a lost receipt, inspect the tests and check a policy by date.",
+        "homepage": "https://andyzhang666666.github.io/",
+        "topics": [
+          "github-pages",
+          "information-retrieval",
+          "product-design",
+          "ai-agents",
+          "rag",
+          "python",
+          "sqlite"
+        ]
+      }
+    },
+    "bundle-lab": {
+      "before": {
+        "description": "See when discounts for existing buyers outweigh the margin from new purchases.",
+        "homepage": "https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en",
+        "topics": [
+          "pricing",
+          "simulation",
+          "unit-economics"
+        ]
+      },
+      "proposed": {
+        "description": "Add ¥0.01 per covered order. Watch a simulated bundle cross from a gain to a loss.",
+        "homepage": "https://andyzhang666666.github.io/bundle-lab/simulate/?v=1&sample=cola-rice&adoption=0.25&discount=0.12&lang=en",
+        "topics": [
+          "pricing",
+          "simulation",
+          "unit-economics",
+          "product-management",
+          "sensitivity-analysis"
+        ]
+      }
+    },
+    "growth-experiment-lab": {
+      "before": {
+        "description": "Audit a synthetic A/B test for stopping rules and rollout risks, even when p is below 0.05.",
+        "homepage": "https://andyzhang666666.github.io/growth-experiment-lab/#read",
+        "topics": [
+          "ab-testing",
+          "experimentation",
+          "statistics"
+        ]
+      },
+      "proposed": {
+        "description": "A simulated A/B test reached p = 0.0492. Check why a full rollout should wait.",
+        "homepage": "https://andyzhang666666.github.io/growth-experiment-lab/#read",
+        "topics": [
+          "ab-testing",
+          "experimentation",
+          "statistics",
+          "hypothesis-testing",
+          "product-analytics"
+        ]
+      }
+    },
+    "grounded-choice": {
+      "before": {
+        "description": "Remove a review and see which recommendations lose support in two everyday decisions.",
+        "homepage": "https://andyzhang666666.github.io/grounded-choice/",
+        "topics": [
+          "decision-support",
+          "prototyping",
+          "user-experience"
+        ]
+      },
+      "proposed": {
+        "description": "Remove one review. Which recommendation loses its support? Try two everyday decisions.",
+        "homepage": "https://andyzhang666666.github.io/grounded-choice/",
+        "topics": [
+          "decision-support",
+          "prototyping",
+          "user-experience",
+          "decision-making",
+          "product-design"
+        ]
+      }
+    },
+    "filing-eval": {
+      "before": {
+        "description": "Catch false claims and missing facts in saved reviews of 28 fictional filings.",
+        "homepage": "https://andyzhang666666.github.io/demos/filing-eval/#f05",
+        "topics": [
+          "document-analysis",
+          "fact-checking",
+          "llm-evaluation"
+        ]
+      },
+      "proposed": {
+        "description": "Spot an amount off by 10× and a missing dissenting vote in 28 fictional filings.",
+        "homepage": "https://andyzhang666666.github.io/demos/filing-eval/#f05",
+        "topics": [
+          "document-analysis",
+          "fact-checking",
+          "llm-evaluation",
+          "information-extraction",
+          "human-in-the-loop"
+        ]
+      }
+    }
+  },
+  "additionalMetadata": {
+    "ai-product-teardowns": {
+      "before": {
+        "description": "AI product teardowns: dated analyses of capability boundaries, failure handling and monetisation, with a reusable framework and explicit hypotheses."
+      },
+      "proposed": {
+        "description": "AI product notes. What I saw, where my assumptions broke and how I would test them."
+      }
+    },
+    "poker-squid-lab": {
+      "before": {
+        "homepage": null,
+        "topics": []
+      },
+      "proposed": {
+        "homepage": "https://andyzhang666666.github.io/poker-squid-lab/#sandbox",
+        "topics": [
+          "poker",
+          "game-theory",
+          "simulation",
+          "probability",
+          "strategy"
+        ]
+      }
+    }
   }
 }
