@@ -61,7 +61,7 @@ def cover(mobile=False,dark=False,move=False):
     if not mobile:
         body.append(f'<path d="M731 32V330" stroke="{ink}" opacity=".18"/>')
         body.append(label(1080,50,19,'G18 / COHERENCE',550,'middle',ink,1.0,'Menlo,monospace'))
-    else:body.append(label(577,261,18,'G18 / COHERENCE',600,'middle',ink,1,'Menlo,monospace'))
+    else:body.append(label(587,61,18,'G18 / COHERENCE',600,'middle',ink,.2,'Menlo,monospace'))
     n=18 if mobile else 28
     for i in reversed(range(n)):
         front=xy(i/n)

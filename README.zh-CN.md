@@ -15,7 +15,7 @@
 
 我是**张千羽**，AI 产品经理。我为编剧做创作工具，也在 Keeta 做过海外增长。[联系我](mailto:andy_zzz@yeah.net)
 
-### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · 这篇日记，你会给 3 分吗？
+### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · 日记该得 3 分吗？
 
 同一篇日记，模型给连贯性打了 **4、1、4 分**。平均是 3 分，可它一次也没给过 3。[对照评语](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure#diary-judge)
 
@@ -28,13 +28,13 @@
 
 </details>
 
-### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · 工单超时了，要再写一遍吗？
+### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · 超时后重试吗？
 
-[对比两次执行](https://andyzhang666666.github.io/agent-bench/)。两次都只写入了一条备注。只有一边查了原操作 ID，又读了一遍工单，才回复“已写入”。[恢复测试](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/docs/RECOVERY-CHECKS.md)
+[对比两次执行](https://andyzhang666666.github.io/agent-bench/)。两张工单都只多了一条备注。查过原操作编号，再读一遍工单，才敢回复客户说已办好。[恢复测试](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/docs/RECOVERY-CHECKS.md)
 
-### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · 每单多花 1 分，套餐还赚钱吗？
+### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · 多花一分还赚吗？
 
-[每个覆盖订单多收 1 分处理费](https://andyzhang666666.github.io/bundle-lab/simulate/?v=1&sample=cola-rice&adoption=0.25&discount=0.12)，每 100 单的净增毛利从 +0.44 元变成 −0.56 元。[查看改动](https://github.com/AndyZhang666666/bundle-lab/pull/12)
+[每个覆盖订单多付 1 分处理费](https://andyzhang666666.github.io/bundle-lab/simulate/?v=1&sample=cola-rice&adoption=0.25&discount=0.12)，每 100 单的净增毛利从 +0.44 元变成 −0.56 元。[查看改动](https://github.com/AndyZhang666666/bundle-lab/pull/12)
 
 > 无需密钥。评分来自历史记录，工单按脚本回放，订单为模拟数据。
 

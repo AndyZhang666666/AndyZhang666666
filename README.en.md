@@ -17,22 +17,22 @@ I’m **Qianyu (Andy) Zhang**, an AI PM. I’ve built tools for screenwriters an
 
 ### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · Is 3/5 a fair score?
 
-The judge gave one diary **4, 1, 4** for coherence. It never gave it a 3. [Replay the reviews](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en#diary-judge) (Chinese text).
+One diary scored **4, 1, 4** for coherence. Which review would you send the writer? [Replay the reviews](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en#diary-judge) (Chinese text).
 
 <details>
 <summary>What went wrong with the rule I wrote?</summary>
 
-I added a rule that gives non-stories, like product manuals, the minimum score. On the second run, the judge read the diary as a list and gave it 1 across all five dimensions. The other runs followed the timeline. I’d ask the writer what kind of piece they meant to submit.
+I told the judge to give non-stories, such as manuals, a 1 in every category. On the second run, the judge read the diary as a list and gave it 1 across all five dimensions. The other runs followed the timeline. I’d ask the writer what kind of piece they meant to submit.
 
 [See the raw scores](https://github.com/AndyZhang666666/llm-output-eval/blob/888532b7be546fa363ba8f26158227a369ce5ef8/validation/results/consistency.json#L4074-L4295) · [Try the same question on an opening scene](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)
 
 </details>
 
-### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · The ticket update timed out. Would you retry?
+### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · Retry a timed-out write?
 
-[Replay two runs](https://andyzhang666666.github.io/agent-bench/?lang=en). Both left one note. One checked the original operation ID and reread the ticket before reporting success. [Tests](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/docs/RECOVERY-CHECKS.md)
+[Replay both runs](https://andyzhang666666.github.io/agent-bench/?lang=en). Each left one note. Only one checked the original receipt before replying. [Tests](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/docs/RECOVERY-CHECKS.md)
 
-### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · What if each order costs ¥0.01 more?
+### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · Can ¥0.01 erase a gain?
 
 [Add ¥0.01 per covered order](https://andyzhang666666.github.io/bundle-lab/simulate/?v=1&sample=cola-rice&adoption=0.25&discount=0.12&lang=en) and incremental gross profit falls from +¥0.44 to −¥0.56 per 100 covered orders. [What changed](https://github.com/AndyZhang666666/bundle-lab/pull/12)
 
