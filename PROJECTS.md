@@ -12,7 +12,7 @@
 程序回放 · 两张工单都多了一条跟进。哪次执行查过原操作，能确定这条跟进确实写入了？
 
 **[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure)** · [人工复核逻辑](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts) · [独立仓库](https://github.com/AndyZhang666666/llm-output-eval) · [用自己的文稿](https://andyzhang666666.github.io/llm-output-eval/workspace/)\
-历史回放 · 复核开场的 2/5，保留模型原分与人工意见。6 篇文本共 18 次保存输出。
+历史回放 · 复核开场的 2/5，保留模型原分与人工意见。工作台收录 6 篇文本、18 次输出。另有[30 份材料的评分档案](https://andyzhang666666.github.io/llm-output-eval/runs/)，可以逐次查看日记分歧。
 
 **[可信 RAG 实验台](https://andyzhang666666.github.io/rag-lab/)** · [官网子目录](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
 虚构制度 · 依次点「06 / 30」和「07 / 01」，核对哪份条款让显示器借期从 30 天变为 14 天。
@@ -95,7 +95,7 @@
 
 ## 延伸阅读
 
-[AI 产品拆解](https://github.com/AndyZhang666666/ai-product-teardowns) · 独立文章仓库。可灵、豆包与百度文库三篇观察，区分公开现象和实现推测。
+[AI 产品拆解](https://github.com/AndyZhang666666/ai-product-teardowns) · 保留可灵、豆包和百度文库的九月原文。新笔记从改镜头、审稿、工单、推荐和毛利说起。
 
 [Creative Eval](https://github.com/AndyZhang666666/creative-eval) · 早期量表实验。40 条构造样本中有 32 条作者标注。后来的裁判校验另取 30 条，由一人标注。两批都与六篇文本的公开回放分开，不能合并推算进步幅度。
 
@@ -117,6 +117,14 @@
 [工作经历](https://andyzhang666666.github.io/#work) · [Keeta 跨语言搜索案例](https://andyzhang666666.github.io/#evidence-search) · [企业工具交付](https://andyzhang666666.github.io/cases/agent-workflow/) · [Agent 执行评测](https://andyzhang666666.github.io/agent-bench/)
 
 产品设计图和操作记录 · [Eval](docs/editorial/projects/eval.md) · [TasteRoom](docs/editorial/projects/taste.md) · [Bundle](docs/editorial/projects/bundle.md) · [RAG](docs/editorial/projects/rag.md)
+
+## 三次产品取舍 · 2026 年 12 月
+
+三项改动均于 12 月 26 日（UTC）合并。点进链接能看到改了什么、怎么验证。
+
+- **Eval Lab** · 作者只交了开场，戛然而止可能正合适。[先问交付用途](https://github.com/AndyZhang666666/llm-output-eval/pull/13)，换用途时逐条确认要不要沿用旧意见，保留模型原分。
+- **下一屏** · 如果不知道哪套规则是自己调的，我还会选它吗？[先隐藏规则名称](https://github.com/AndyZhang666666/AndyZhang666666.github.io/pull/39)，选完再看哪几条被挤走。两屏内容相同时不计票。
+- **Bundle Lab** · 同事收到导出的表，能看出这笔钱扣在哪儿吗？[把每个覆盖订单的处理费带进导出](https://github.com/AndyZhang666666/bundle-lab/pull/12)，也能从目标毛利反推采纳率。
 
 ## 发布选记 · 2026 年 11 月
 

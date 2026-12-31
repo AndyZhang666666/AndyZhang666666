@@ -12,7 +12,7 @@
 Scripted replay · Both tickets have one new note. Which run verified the original request before claiming success?
 
 **[Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)** · [Review logic](https://github.com/AndyZhang666666/llm-output-eval/blob/main/src/lib/review.ts) · [Repository](https://github.com/AndyZhang666666/llm-output-eval) · [Your own draft (partly in Chinese)](https://andyzhang666666.github.io/llm-output-eval/workspace/?lang=en)\
-Saved reviews of Chinese texts · Check a 2/5 without overwriting the original score. The replay covers 18 outputs on six texts.
+Saved reviews of Chinese texts · Check a 2/5 without overwriting the original score. The workbench covers 18 outputs on six texts. A separate [30-text archive](https://andyzhang666666.github.io/llm-output-eval/runs/?lang=en) shows how one diary split the judge.
 
 **[Trustworthy RAG Lab](https://andyzhang666666.github.io/rag-lab/?lang=en)** · [Site folder](https://github.com/AndyZhang666666/AndyZhang666666.github.io/tree/main/rag-lab)\
 Chinese policy samples · Select “06 / 30”, then “07 / 01”. Which citation changes the loan limit from 30 days to 14?
@@ -95,7 +95,7 @@ External quiz · The catalog links out. Availability depends on the external sit
 
 ## Further reading
 
-[AI product teardowns](https://github.com/AndyZhang666666/ai-product-teardowns) · Three essays on Kling, Doubao and Baidu Wenku. Public observations and hypotheses are labeled separately.
+[AI product teardowns](https://github.com/AndyZhang666666/ai-product-teardowns/blob/main/README.en.md) · The original Kling, Doubao and Wenku essays, plus new notes on editing, scoring, recovery, recommendation and margin.
 
 [Creative Eval](https://github.com/AndyZhang666666/creative-eval) · Earlier rubric experiment. Of 40 constructed items, 32 have author labels. The later evaluator check covers 30 separately labeled items from one rater. Neither pool is the six-text replay. Comparing them cannot establish an improvement.
 
@@ -117,6 +117,14 @@ My work included segmented subsidy experiments at Keeta, in-car interactions at 
 [Work history](https://andyzhang666666.github.io/?lang=en#work) · [Cross-language search at Keeta](https://andyzhang666666.github.io/?lang=en#evidence-search) · [Enterprise delivery](https://andyzhang666666.github.io/cases/agent-workflow/?lang=en) · [Agent execution bench](https://andyzhang666666.github.io/agent-bench/?lang=en)
 
 Product captures and design notes · [Eval](docs/editorial/projects/eval.md) · [TasteRoom](docs/editorial/projects/taste.md) · [Bundle](docs/editorial/projects/bundle.md) · [RAG](docs/editorial/projects/rag.md)
+
+## Three decisions · December 2026
+
+Merged 26 Dec (UTC). Follow each link for the change and its checks.
+
+- **Eval Lab** · An opening can end abruptly on purpose. [Ask for the brief before passing judgment](https://github.com/AndyZhang666666/llm-output-eval/pull/13), then decide which prior comments still apply. Keep the original score.
+- **The Next Six** · Would I still choose the feed if I didn’t know which rule produced it? [Hide the rule names](https://github.com/AndyZhang666666/AndyZhang666666.github.io/pull/39), pick a feed and inspect the posts it traded away. Identical lists collect no vote.
+- **Bundle Lab** · A worksheet showed the extra cent while a reader could miss it in the handoff. [Keep the fee visible in exports](https://github.com/AndyZhang666666/bundle-lab/pull/12) and work back from a margin target. The fee applies to every covered order.
 
 ## Selected releases · November 2026
 

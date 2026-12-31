@@ -1,5 +1,12 @@
 # 个人主页更新记录
 
+## 2026-12-31 · G18
+
+- 朱红折线取自同一篇日记的三次连贯性评分。可在[来源记录](docs/decisions/g18.json)区分单项和总分。使用 `python3 scripts/editorial/cover.py --check` 核对八种封面。
+- 首页依次展示文稿复核、工单回执、商业化试算。保留 E06 和 6% / 8% 的原始案例，另附 30 份构造材料的回放。补录三项十二月改动。
+- [账号展示](docs/profile-display.json)单列修改前后的说明和顺序。保存记录本身不会修改账户。
+- `node scripts/check-public-tasks.mjs --static` 核对中英文、图片和作品入口。安装 Playwright 和 Chrome 后可用 `BROWSER_CHANNEL=chrome node scripts/check-public-tasks.mjs` 走查公开示例。本地验证时，用 `EVAL_ARCHIVE_URL` 指向包含 index.html 的文件网址或本地服务地址。
+
 ## 2026-12-20 · 本地候选
 
 - 把工单恢复、评分复核和套餐毛利放到中英文首页。手机上先看到体验链接，再看到折页。
