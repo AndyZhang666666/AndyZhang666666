@@ -1,0 +1,22 @@
+{
+  "sample": "g18",
+  "axis": "coherence",
+  "scale": [
+    1,
+    5
+  ],
+  "runs": [
+    4,
+    1,
+    4
+  ],
+  "overall": [
+    2,
+    1,
+    2
+  ],
+  "date": "2026-09-12T17:03:48.159Z",
+  "judge": "gemini-2.5-flash",
+  "source": "https://github.com/AndyZhang666666/llm-output-eval/blob/888532b7be546fa363ba8f26158227a369ce5ef8/validation/results/consistency.json#L4074-L4295",
+  "source_sha256": "d8761ab0a20b6764b83bbe66df441a9f02f612fc7898944fb104427f8cf49279"
+}

@@ -1,32 +1,41 @@
-[中文](README.zh-CN.md) · [Agent replay](https://andyzhang666666.github.io/agent-bench/?lang=en) · [Eval](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en) · [Pricing](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en) · [CVs (ZH)](https://andyzhang666666.github.io/?lang=en#resumes)
+[中文](README.zh-CN.md) · [Why 4 → 1 → 4?](https://andyzhang666666.github.io/llm-output-eval/runs/?lang=en) · [Portfolio](https://andyzhang666666.github.io/?lang=en) · [CVs (ZH)](https://andyzhang666666.github.io/?lang=en#resumes)
 
 <p>
 <picture>
-  <source media="(max-width: 720px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/cover-art/pocket-dark.svg">
-  <source media="(max-width: 720px) and (prefers-reduced-motion: no-preference)" srcset="assets/cover-art/pocket-light.svg">
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/cover-art/wide-dark.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/cover-art/wide-light.svg">
-  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="assets/cover-art/pocket-dark-still.svg">
-  <source media="(max-width: 720px)" srcset="assets/cover-art/pocket-light-still.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-art/wide-dark-still.svg">
-  <img alt="Andy Zhang · AI Product Manager" width="100%" src="assets/cover-art/wide-light-still.svg">
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/g18/pocket-dark.svg">
+  <source media="(max-width: 720px) and (prefers-reduced-motion: no-preference)" srcset="assets/g18/pocket-light.svg">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/g18/wide-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/g18/wide-light.svg">
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="assets/g18/pocket-dark-still.svg">
+  <source media="(max-width: 720px)" srcset="assets/g18/pocket-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/g18/wide-dark-still.svg">
+  <img alt="Andy Zhang · G18, one diary. Coherence across three runs: 4, 1, 4 out of 5." width="100%" src="assets/g18/wide-light-still.svg">
 </picture>
 </p>
 
-I’m **Qianyu (Andy) Zhang**, an AI product manager. I built tools for writers and worked on growth at Keeta. [andy_zzz@yeah.net](mailto:andy_zzz@yeah.net)
+I’m **Qianyu (Andy) Zhang**, an AI PM. I’ve built tools for screenwriters and worked on growth at Keeta. [Email](mailto:andy_zzz@yeah.net)
 
-### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · The ticket update timed out. Retry?
+### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · Is 3/5 a fair score?
 
-[Compare two runs](https://andyzhang666666.github.io/agent-bench/?lang=en). Both added one note. Only one checked the original operation ID. [Grading code](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/backend/grading.py)
+One diary scored **4, 1, 4** for coherence. Which review would you send the writer? [Replay the reviews](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en#diary-judge) (Chinese text).
 
-### <img src="assets/cover-art/eval.svg" width="20" height="20" alt=""> &nbsp;Eval Lab · Is 2/5 fair for an opening scene?
+<details>
+<summary>What went wrong with the rule I wrote?</summary>
 
-[Check the quote](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en), then select “Opening or excerpt”. The model score stays intact. [Order test · 4 of 10 pairs turned into ties](https://github.com/AndyZhang666666/llm-output-eval/blob/main/validation/judge-validation.md#L126-L153)
+I told the judge to give non-stories, such as manuals, a 1 in every category. On the second run, the judge read the diary as a list and gave it 1 across all five dimensions. The other runs followed the timeline. I’d ask the writer what kind of piece they meant to submit.
 
-### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · Does a bigger discount pay off?
+[See the raw scores](https://github.com/AndyZhang666666/llm-output-eval/blob/888532b7be546fa363ba8f26158227a369ce5ef8/validation/results/consistency.json#L4074-L4295) · [Try the same question on an opening scene](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)
 
-[Try 6% and 8%](https://andyzhang666666.github.io/bundle-lab/simulate/?lang=en). At 12% incremental adoption, gross profit lift per 100 covered orders drops from +¥13.44 to −¥7.54. [Assumptions](https://github.com/AndyZhang666666/bundle-lab/blob/main/README.en.md)
+</details>
 
-> No API key needed. The ticket is scripted, the model review is recorded and the orders are simulated.
+### <img src="assets/cover-art/search.svg" width="20" height="20" alt=""> &nbsp;Agent Bench · Retry a timed-out write?
 
-[Portfolio](https://andyzhang666666.github.io/?lang=en) · [All projects](PROJECTS.en.md) · [Work history](https://andyzhang666666.github.io/?lang=en#work) · [RAG](https://andyzhang666666.github.io/rag-lab/?lang=en) · [Writing tools](https://andyzhang666666.github.io/studio/script/?lang=en) · [Menu search](https://andyzhang666666.github.io/studio/menu/?lang=en&example=compare) · [Growth (ZH)](https://andyzhang666666.github.io/growth-experiment-lab/#read)
+[Replay both runs](https://andyzhang666666.github.io/agent-bench/?lang=en). Each left one note. Only one checked the original receipt before replying. [Tests](https://github.com/AndyZhang666666/AndyZhang666666.github.io/blob/main/agent-bench/docs/RECOVERY-CHECKS.md)
+
+### <img src="assets/cover-art/margin.svg" width="20" height="20" alt=""> &nbsp;Bundle Lab · Can ¥0.01 erase a gain?
+
+[Add ¥0.01 per covered order](https://andyzhang666666.github.io/bundle-lab/simulate/?v=1&sample=cola-rice&adoption=0.25&discount=0.12&lang=en) and incremental gross profit falls from +¥0.44 to −¥0.56 per 100 covered orders. [What changed](https://github.com/AndyZhang666666/bundle-lab/pull/12)
+
+> No key needed. Saved reviews, a scripted ticket and simulated orders.
+
+[All projects](PROJECTS.en.md) · [Product notes](https://github.com/AndyZhang666666/ai-product-teardowns/blob/main/README.en.md) · [Policy search](https://andyzhang666666.github.io/rag-lab/?lang=en) · [Recommendation controls](https://andyzhang666666.github.io/next-screen/?lang=en) · [Work](https://andyzhang666666.github.io/?lang=en#work)
