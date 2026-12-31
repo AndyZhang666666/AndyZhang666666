@@ -39,15 +39,32 @@ for (const name of ['README.md', 'README.en.md', 'README.zh-CN.md']) {
   assert(body && nav.split('\n').filter(Boolean).length === 1, name + ' needs one task line above the cover');
   assert(nav.includes('#resumes)'), name + ' needs the CV link');
   assert(markdown.includes('mailto:andy_zzz@yeah.net'), name + ' needs the public contact');
-  const actions=[entries[1],entries[0],entries[3]].map(path=>task(path,en));
-  for (const part of [nav,body]) {
-    let previous = -1;
-    for(const path of actions) {
-      const position=part.indexOf('](' + site + path + ')');
-      assert(position > previous, name + ' is missing an ordered task link: ' + path);
-      previous = position;
-    }
+  const diary = task(entries[0],en) + '#diary-judge';
+  const margin = entries[3] + '?v=1&sample=cola-rice&adoption=0.25&discount=0.12' + (en?'&lang=en':'');
+  const archive='/llm-output-eval/runs/' + (en?'?lang=en':'');
+  assert(nav.includes('](' + site + archive + ')'), name + ' needs the archive shortcut');
+  const score=JSON.parse(await read('docs/decisions/g18.json'));
+  assert.equal(score.axis,'coherence');
+  assert.deepEqual(score.runs,[4,1,4]);
+  assert.deepEqual(score.overall,[2,1,2]);
+  assert(body.includes(score.source),name + ' must cite the frozen report');
+  const covers=[...body.matchAll(/(?:srcset|src)="(assets\/g18\/[^"]+\.svg)"/g)].map(m=>m[1]);
+  assert.equal(new Set(covers).size,8);
+  for (const part of covers) {
+    const asset=await read(part);
+    assert(asset.includes('G18 / COHERENCE'),part);
+    assert.equal(asset.includes('@keyframes'),!part.endsWith('-still.svg'));
   }
+  const actions=[diary,task(entries[1],en),margin];
+  let previous = -1;
+  for (const path of actions) {
+    const position=body.indexOf('](' + site + path + ')');
+    assert(position > previous, name + ' is missing an ordered task link: ' + path);
+    previous = position;
+  }
+  assert(body.includes('](' + site + task(entries[0],en) + ')'), name + ' lost the opening review');
+  assert(body.includes('#L4074-L4295)'), name + ' lost the raw diary record');
+  assert(body.includes('<details>') && body.includes('</details>'), name + ' needs the reasoning behind the score');
   assert.equal((body.match(/^### /gm)||[]).length,3);
   // All earlier tasks remain available through both project indexes.
   for (const path of [menu(en), ...entries.map(path => task(path, en))]) {
@@ -116,6 +133,24 @@ try {
     assert.equal(rows.filter(row => row.after[0] === row.expected).length, 14);
   }
 
+  for(const en of [false,true]){
+    // A candidate edition can point to an offline export until the static site is released.
+    const archive=process.env.EVAL_ARCHIVE_URL || site + '/llm-output-eval/runs/';
+    await page.goto(archive + (en?'?lang=en':''));
+    await page.locator('#runs button').first().waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),en?'en':'zh-CN');
+    assert.equal(await page.locator('#examples button').count(),30);
+    assert.deepEqual(await page.locator('#runs b').allTextContents(),['4/5','1/5','4/5']);
+    await page.locator('#pair').click();
+    assert.deepEqual(await page.locator('#runs b').allTextContents(),['1/5','1/5','1/5']);
+    await page.goto(site + task(entries[0], en) + '#diary-judge');
+    const box=page.locator('#diary-judge');
+    await box.getByRole('button',{name:en ? /A different reading of the genre/ : /对材料类型的判断变了/}).click();
+    const diaryText=await box.innerText();
+    assert.match(diaryText,/4\s*\/\s*5[\s\S]*1\s*\/\s*5[\s\S]*4\s*\/\s*5/);
+    await box.getByRole('button',{name:en ? /Ask a reviewer first/ : /先请人确认用途/}).waitFor();
+  }
+
   await page.goto(site + entries[0]);
   await page.getByRole('button', { name: /定位到原文/ }).click();
   const quote = page.locator('mark').filter({ hasText: '他看清了那人胸牌上的' }).first();
@@ -172,7 +207,7 @@ try {
     assert.equal(await receipt.locator('[data-after-cent]').innerText(),'−¥0.56');
   }
   assert.deepEqual(writes, []);
-  console.log('Passed: menu rankings, quote review, lost-response replay, date-scoped retrieval, rollout guardrails and discount ledger.');
+  console.log('Passed: menu rankings, 30-text archive, diary replay, quote review, lost-response replay, date-scoped retrieval, rollout guardrails and discount ledger.');
 } finally {
   await browser.close();
 }
